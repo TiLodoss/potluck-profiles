@@ -1,72 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Modern Prompt Page</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body, html {
-            height: 100%;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-        }
-
-        .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-            padding: 50px;
-            width: 80%;
-            max-width: 600px;
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #333;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        p {
-            font-size: 1rem;
-            color: #666;
-            text-align: center;
-        }
-
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-    </style>
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
+
 <body>
-    <div class="container">
-        <div class="content">
-            <h1>Prompt Title</h1>
-            <p>This is the prompt you wanted to display in the center of the page.</p>
-        </div>
+    <div class="card">
+        <textarea class="card__input" placeholder="Décris la personne que tu as pigée de manière humoristique!"></textarea>
     </div>
 </body>
 </html>
