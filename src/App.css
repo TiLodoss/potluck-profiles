@@ -91,8 +91,9 @@ p {
   flex-direction: column;
   justify-content: space-between;
 
+  margin-bottom: 15rem;
   width: 1500px;
-  height: 200px;
+  height: 500px;
   padding: 35px;
 
   border: 1px solid rgba(255, 255, 255, .25);
@@ -101,6 +102,11 @@ p {
   box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
 
   backdrop-filter: blur(15px);
+
+  button {
+	width: 200px;
+	margin: auto;
+  }
 }
 
 .card__input {
