@@ -2,6 +2,7 @@ import { useState } from 'react';
 import OpenAI from "openai";
 import './App.css';
 import { Gift } from './gift';
+import mac from './assets/mac.png';
 
 function App() {
   const [description, setDescription] = useState<string>("");
@@ -30,7 +31,25 @@ function App() {
     return <img src={imageUrl} alt="Generated image" />;
   }
   
+  return <div className="container">
+    <div className="title">
+      Bienvenue sur le <br/>
+      <span className="project-name">Descripteur Intelligent</span>
+    </div>
+    <div className="grid-content">
+      <div className="info">
+        Imagine pouvoir créer un portrait magique d'un membre de ta famille en écrivant simplement quelques mots ! C'est comme avoir un crayon magique qui transforme une description en une image.
+      </div>
+      <div className="new-prompt">
+        <img src={mac} alt="mac" />
+      </div>
+      <div className="info">
+        Tu peux décrire ses yeux pétillants, ses cheveux blancs comme neige, ou encore son sourire qui illumine la pièce.  
+      </div>
+    </div>
+  </div>;
   
+  // return <></>;
   return <div className="card">
     <textarea id="description" className="card__input" placeholder="Décris la personne que tu as pigée de manière humoristique!" onChange={(event) => setDescription(event.target.value)}></textarea>
     <button onClick={generateImage}>Générer!</button>

@@ -15,8 +15,6 @@
 
 html {
   width: 100vw;
-  height: 100vh;
-  overflow: hidden;
   background: url(./assets/background.png) no-repeat;
   background-position-y: center;
   background-size: cover;
@@ -24,24 +22,13 @@ html {
 
 body {
   height: 100%;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 .container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   padding: 50px;
-  width: 80%;
-  max-width: 600px;
-  animation: fadeIn 1s ease-in-out;
-  margin-bottom: 20rem;
+  width: 100vw;
 }
 
 h1 {
@@ -56,17 +43,6 @@ p {
   font-size: 1rem;
   color: #666;
   text-align: center;
-}
-
-@keyframes fadeIn {
-  0% {
-      opacity: 0;
-      transform: translateY(20px);
-  }
-  100% {
-      opacity: 1;
-      transform: translateY(0);
-  }
 }
 
 .prompt {
@@ -119,9 +95,9 @@ p {
   background-color: transparent;
   font-size: 1.5rem;
   color: black;
-  font-family: 'Roboto', sans-serif;
 }
 
+/*#region Gift*/
 .gift {
 	--dur: 1.5s;
 	position: relative;
@@ -429,4 +405,49 @@ p {
 	to {
 		transform: scale(0) rotate(-0.5turn);
 	}
+}
+/*#endregion*/
+
+
+.title {
+	color: white;
+	font-weight: 300;
+	text-align: center;
+	font-size: 5rem;
+	position: relative;
+	height: 225px;
+	background: linear-gradient(to bottom, white 70%, #a9a9a9);
+	-webkit-background-clip: text;
+  	-webkit-text-fill-color: transparent;
+}
+
+.title .project-name {
+	font-weight: 500;	
+}
+
+.grid-content {
+	color: white;
+	display: flex;
+	flex-direction: row;
+
+}
+
+.info {
+	display: flex;
+	flex: 1;
+	padding: 100px;
+	text-align: justify;
+	font-weight: 200;
+	background: linear-gradient(to bottom, white 70%, #a9a9a9);
+	color: white;
+	-webkit-background-clip: text;
+  	-webkit-text-fill-color: transparent;
+}
+
+.new-prompt {
+	display: flex;
+	flex: 2;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
 }
