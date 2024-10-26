@@ -9,19 +9,16 @@ function App() {
   const [imageUrl, setImageUrl] = useState<string>("");
 
   const openai = new OpenAI({
-    apiKey: "sk-proj-pf93GswBtF9fCGpgytT04bPs4d6JW9cJFZizmmobEjE398fhk0Hsv8aXsZ47g0Imotp3eoxkhXT3BlbkFJUWlEAjlAOJdxhKIddpaobedpiQuMBcnYWakXw8wu1CTeDOLR7SmE_nEWuCm9H11GESTyDZQLoA1Q",
+    apiKey: import.meta.env.VITE_OPENAPI_KEY,
     dangerouslyAllowBrowser: true,
   });
 
   const generateImage = async () => {
     setLoadingImage(true);
-    setTimeout(() => {
-      setLoadingImage(false);
-    }, 3000);
-    // const image = await openai.images.generate({ prompt: description });
-    // if (image.data[0]?.url)
-    //   setImageUrl(image.data[0].url);
-    // setLoadingImage(false);
+    const image = await openai.images.generate({ prompt: description, model: "dall-e-3" });
+    if (image.data[0]?.url)
+      setImageUrl(image.data[0].url);
+    setLoadingImage(false);
   }
 
   
