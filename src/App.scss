@@ -430,6 +430,7 @@ p {
 	width: 100vw;
 	height: 100vh;
 }
+
 .title {
 	color: white;
 	font-weight: 400;
@@ -440,18 +441,15 @@ p {
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	text-transform: uppercase;
-}
+	max-width: 700px;
 
-.title .project-name {
-	font-weight: 600;
-}
+	&.project-name {
+		font-weight: 600;
+	}
 
-.title p {
-	font-size: 5rem;
-}
-
-p:first-child {
-	margin-bottom: -55px;
+	p {
+		font-size: 5rem;
+	}
 }
 
 .grid-content {
@@ -459,7 +457,21 @@ p:first-child {
 	display: flex;
 	flex-direction: row;
 	align-items: start;
+	height: 500px;
+	margin-top: 100px;
+
+	> * {
+		flex: 1;
+	}
+	
+	.examples {
+		background: white;
+		border-radius: 100px;
+		height: 100%;
+		margin-left: 300px;	
+	}
 }
+
 
 .info {
 	padding: 3em 10em;
@@ -536,7 +548,7 @@ p:first-child {
 }
 
 .input-wrapper {
-	color: white;
+	color: black;
 	font-weight: 200;
 	display: flex;
 	flex-direction: column;
@@ -556,7 +568,8 @@ p:first-child {
 	}
 	
 	>.placeholder {
-		max-width: 50%;
+		max-width: 80%;
+		height: 100;
 		text-align: center;
 		pointer-events: none;
 		@include typed("Un taekwondoïste 🥋️ joueur de Donjons et Dragons 🐲️",

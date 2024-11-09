@@ -4,6 +4,7 @@ import './App.scss';
 import { Gift } from './gift';
 import Lottie  from 'lottie-react';
 import typingAnimation from './assets/typing-animation.json';
+import mac from './assets/mac.png';
 
 function App() {
   const [description, setDescription] = useState<string>("");
@@ -44,18 +45,23 @@ function App() {
   }, [loadingImage, imageUrl, typingAnimation, generateImage]);
   
   return <div className="container">
-    <div className="intro">
+    <div className="grid-content">
       <div className="title">
         <p className="project-name">Le Miroir aux Mots</p>
       </div>
+      <div className="examples">
+        <img src={mac} alt='mac' />
+        <div className="input-wrapper">
+          <input aria-label="Ask us anything" />
+          <span className="placeholder"></span>
+        </div>
+      </div>
+    </div>
+    {/* <div className="intro">
       <div className="info">
         Imagine pouvoir créer un portrait magique d'un membre de ta famille en écrivant simplement quelques mots !
         C'est comme avoir un crayon magique qui transforme une description en une image.
         Tu peux décrire ses yeux pétillants, ses cheveux blancs comme neige, ou encore son sourire qui illumine la pièce.
-      </div>
-      <div className="input-wrapper">
-        <input aria-label="Ask us anything" />
-        <span className="placeholder"></span>
       </div>
       <div className="info">
         Une fois que tu es satisfait.e de ta description, clique sur le bouton "Générer" pour voir apparaître ton portrait magique.
@@ -67,7 +73,7 @@ function App() {
     
     <div id="prompt" className="new-prompt">
       {promptContent}
-    </div> 
+    </div>  */}
   </div>;
 }
 
