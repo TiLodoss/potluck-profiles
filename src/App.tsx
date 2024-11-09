@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import OpenAI from "openai";
-import './App.css';
+import './App.scss';
 import { Gift } from './gift';
 import mac from './assets/mac.png';
+import Lottie  from 'lottie-react';
+import typingAnimation from './assets/typing-animation.json';
 
 function App() {
   const [description, setDescription] = useState<string>("");
@@ -39,17 +41,32 @@ function App() {
     </div>
     <div className="grid-content">
       <div className="info">
-        Imagine pouvoir créer un portrait magique d'un membre de ta famille en écrivant simplement quelques mots ! C'est comme avoir un crayon magique qui transforme une description en une image.
+        Imagine pouvoir créer un portrait magique d'un membre de ta famille en écrivant simplement quelques mots ! C'est comme avoir un crayon magique qui transforme une description en une image.<br/><br/>
+        Tu peux décrire ses yeux pétillants, ses cheveux blancs comme neige, ou encore son sourire qui illumine la pièce.  
       </div>
-      <div className="new-prompt">
+      {/* <div className="new-prompt">
         {/* <img src={mac} alt="mac" /> */}
         {/* <textarea id="description" className="card__input" placeholder="Décris la personne que tu as pigée de manière humoristique!" onChange={(event) => setDescription(event.target.value)}></textarea>
         <button onClick={generateImage}>Générer!</button> */}
+      {/* </div>  */}
+      <button className="arrow-container">
+        <img className="arrow" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0yNCAxMmMwLTYuNjIzLTUuMzc3LTEyLTEyLTEycy0xMiA1LjM3Ny0xMiAxMiA1LjM3NyAxMiAxMiAxMiAxMi01LjM3NyAxMi0xMnptLTEgMGMwLTYuMDcxLTQuOTI5LTExLTExLTExcy0xMSA0LjkyOS0xMSAxMSA0LjkyOSAxMSAxMSAxMSAxMS00LjkyOSAxMS0xMXptLTExLjUgNC44MjhsLTMuNzYzLTQuNjA4LS43MzcuNjc5IDUgNi4xMDEgNS02LjExMi0uNzUzLS42NjYtMy43NDcgNC42MDR2LTExLjgyNmgtMXYxMS44Mjh6Ii8+PC9zdmc+" />
+      </button>
+      <div className="typewriter-container">
+      <Lottie className="animation" animationData={typingAnimation} loop={true} />
+                
+      <div className="input-wrapper">
+        <input aria-label="Ask us anything" />
+        <span className="placeholder"></span>
       </div>
-      <div className="info">
-        Tu peux décrire ses yeux pétillants, ses cheveux blancs comme neige, ou encore son sourire qui illumine la pièce.  
-      </div>
+
+
+      {/* <div className="typewriter">
+        <h1>Test et essai de typewriting animation</h1>
+      </div> */}
     </div>
+    </div>
+    
   </div>;
   
   // return <></>;
