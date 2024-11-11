@@ -17,21 +17,29 @@
 
 html {
 	width: 100vw;
-	background: url(./assets/background.png) no-repeat;
-	background-position-y: center;
-	background-size: cover;
 	scroll-behavior: smooth;
 }
 
 body {
-	height: 100%;
 	display: flex;
 	justify-content: center;
 }
 
 .container {
-	padding: 50px;
 	width: 100vw;
+	
+	&.intro {
+		padding: 50px 90px 50px 50px;
+		background: url(./assets/intro.png) no-repeat;
+		background-size: cover;
+		background-position-y: bottom;
+	}
+	
+	&.prompt-section {
+		background: url(./assets/background.png) no-repeat;
+		background-size: cover;
+		background-position-y: center;
+	}
 }
 
 h1 {
@@ -457,19 +465,8 @@ p {
 	display: flex;
 	flex-direction: row;
 	align-items: start;
-	height: 500px;
+	justify-content: space-between;
 	margin-top: 100px;
-
-	> * {
-		flex: 1;
-	}
-	
-	.examples {
-		background: white;
-		border-radius: 100px;
-		height: 100%;
-		margin-left: 300px;	
-	}
 }
 
 
@@ -604,4 +601,23 @@ p {
 	width: 30%;
 	height: 65%;
 	border-radius: 50%;
+}
+
+.examples-container {
+	width: 800px;
+	height: 600px;
+	position: relative;
+
+	.examples {
+		background: white;
+		border-radius: 100px;
+		height: 500px;
+	}
+
+	.wreath {
+		position: absolute;
+		width: 45%;
+		height: 200px;
+		bottom: 0;
+	}
 }
