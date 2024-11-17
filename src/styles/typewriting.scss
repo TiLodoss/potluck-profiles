@@ -1,4 +1,4 @@
-@import 'typed';
+@use 'typed' as typing;
 
 .input-wrapper {
 	color: black;
@@ -33,7 +33,7 @@
 		text-align: center;
 		pointer-events: none;
 
-		@include typed("Un taekwondoïste 🥋️ joueur de Donjons et Dragons 🐲️",
+		@include typing.typed("Un taekwondoïste 🥋️ joueur de Donjons et Dragons 🐲️",
 			"Le plus grand pêcheur du Saguenay 🎣️",
 			"La cheffe cuisto 🧁️ qui est reconnue pour ses pains aux bananes originaux",
 			"Celui qui parle avec un drôle d'accent 🇫🇷️",
