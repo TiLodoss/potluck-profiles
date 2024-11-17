@@ -53,7 +53,11 @@ function App() {
     <div className="container intro">
       <div className="grid-content">
         <div className="title">
-          <p className="project-name">Le <span className="special-title top">Miroir</span> aux <span className="special-title bottom">Mots</span></p>
+          <p className="project-name">
+            Voici le<br/>
+            <span className="special-title">Miroir</span><br />
+            aux Mots
+          </p>
         </div>
         <div className="examples-container">
           <div className="examples">

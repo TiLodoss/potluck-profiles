@@ -30,7 +30,7 @@ body {
 	width: 100vw;
 
 	&.intro {
-		padding: 50px 90px 50px 50px;
+		padding: 50px 115px 50px 75px;
 		background: url(./assets/intro.png) no-repeat;
 		background-size: cover;
 		background-position-y: bottom;
@@ -445,31 +445,20 @@ p {
 	text-align: center;
 	position: relative;
 	max-width: 670px;
-	height: 185px;
 
 	.project-name {
 		color: white;
-		font-size: 5rem;
+		font-size: 3.5rem;
 		line-height: 0.75;
 	}
 
 	.special-title {
-		&.top {
-			background: linear-gradient(to top, white 50%, #5e5d5d);
-			background-clip: text;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-
-		&.bottom {
-			background: linear-gradient(to bottom, white 50%, #5e5d5d);
-			background-clip: text;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-
-		font-family: 'Italiana',
-		sans-serif;
+		background: linear-gradient(to bottom, white 50%, black);
+		background-clip: text;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		font-size: 8rem;
+		font-family: 'Italiana',sans-serif;
 	}
 
 }
