@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import OpenAI from "openai";
-import './App.scss';
+import './styles/App.scss';
+import './styles/typewriting.scss';
 import { Gift } from './gift';
 import Lottie  from 'lottie-react';
 import typingAnimation from './assets/typing-animation.json';
@@ -47,7 +48,7 @@ function App() {
       <Lottie className="animation" animationData={typingAnimation} loop={true} />
       <button onClick={generateImage}>Générer!</button>
     </>;
-  }, [loadingImage, imageUrl, typingAnimation, generateImage]);
+  }, [loadingImage, imageUrl, generateImage]);
   
   return <>
     <div className="container intro">
@@ -94,10 +95,7 @@ function App() {
         </div>
         <div className="examples">
           <img src={mac} alt='mac' />
-          <div className="input-wrapper">
-            <input aria-label="Ask us anything" />
-            <span className="placeholder"></span>
-          </div>
+          {promptContent}
         </div>
       </div>
     </div>

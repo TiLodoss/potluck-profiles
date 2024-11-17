@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import './styles/gift.scss';
 
 export function Gift(): ReactElement {
     return <div className="gift">

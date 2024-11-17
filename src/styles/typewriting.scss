@@ -1,0 +1,53 @@
+@import 'typed';
+
+.input-wrapper {
+	color: black;
+	font-weight: 200;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-size: 70px;
+	height: 200px;
+
+	&.intro-example {
+		height: 50px;
+		font-size: 25px;
+		color: #5d777f;
+		width: 65%;
+	}
+
+	>input,
+	>.placeholder {
+		display: block;
+		appearance: none;
+		height: 100%;
+		background-color: transparent;
+		border: none;
+		font-family: "Quantico", sans-serif;
+	}
+
+	>.placeholder {
+		max-width: 80%;
+		height: 100%;
+		text-align: center;
+		pointer-events: none;
+
+		@include typed("Un taekwondoïste 🥋️ joueur de Donjons et Dragons 🐲️",
+			"Le plus grand pêcheur du Saguenay 🎣️",
+			"La cheffe cuisto 🧁️ qui est reconnue pour ses pains aux bananes originaux",
+			"Celui qui parle avec un drôle d'accent 🇫🇷️",
+				1.5,
+				(caret-width: 2px,
+					caret-space: 2px));
+	}
+
+	>input {
+		&:focus,
+		&:active {
+			+.placeholder {
+				display: none;
+			}
+		}
+	}
+}
