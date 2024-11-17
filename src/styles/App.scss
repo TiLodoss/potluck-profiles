@@ -25,8 +25,8 @@ body {
 
 .container {
 	position: relative;
-	width: 100vw;
-
+	height: 100vh;
+	
 	&.intro {
 		padding: 50px 115px 50px 75px;
 		background: url(../assets/intro.png) no-repeat;
@@ -104,39 +104,6 @@ p {
 	background-clip: text;
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
-}
-
-.new-prompt {
-	display: flex;
-	flex-direction: column;
-	height: 40em;
-	align-items: center;
-	justify-content: center;
-	background: url('../assets/mac.png') no-repeat;
-	background-size: contain;
-	background-position: center;
-	position: relative;
-	margin-top: 250px;
-
-	.card__input {
-		width: 45%;
-		height: 59%;
-		padding: 50px;
-		margin: 0;
-		border-radius: 50px;
-		outline: none;
-		backdrop-filter: blur(7px);
-		background-color: transparent;
-		font-size: 1.5rem;
-		color: white;
-		position: absolute;
-		top: 65px;
-	}
-
-	button {
-		position: absolute;
-		bottom: 250px;
-	}
 }
 
 .arrow-container {
@@ -229,7 +196,7 @@ p {
 	left: 0;
 	width: 700px;
 	height: 400px;
-	background: #703B1C;
+	background-color: #703B1C;
 	border-radius: 0 50px 50px 0;
 	color: white;
 	padding: 20px;
