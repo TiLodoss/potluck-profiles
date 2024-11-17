@@ -229,7 +229,7 @@ p {
 	left: 0;
 	width: 700px;
 	height: 400px;
-	background: #a63939;
+	background: #703B1C;
 	border-radius: 0 50px 50px 0;
 	color: white;
 	padding: 20px;
@@ -282,5 +282,20 @@ p {
 				left: 105px;
 			}
 		}
+	}
+}
+
+.lets-go {
+	position: absolute;
+	bottom: 100px;
+	right: 150px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+
+	span {
+		font-size: 40px;
+		font-weight: 100;
+		margin-left: 70px;
 	}
 }

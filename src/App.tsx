@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import OpenAI from "openai";
 import './styles/App.scss';
 import './styles/typewriting.scss';
@@ -17,19 +17,19 @@ function App() {
   const [loadingImage, setLoadingImage] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState<string>("");
 
-  const openai = new OpenAI({
+  const openai = useMemo(() => new OpenAI({
     apiKey: import.meta.env.VITE_OPENAPI_KEY,
     dangerouslyAllowBrowser: true,
-    
-  });
-  const generateImage = async () => {
+  }), []);
+
+  const generateImage = useCallback(async () => {
     setLoadingImage(true);
     const finalDescription = description + " comme si c'était un elfe de Noël";
     const image = await openai.images.generate({ prompt: finalDescription, model: "dall-e-3" });
     if (image.data[0]?.url)
       setImageUrl(image.data[0].url);
     setLoadingImage(false);
-  }
+  }, [description, openai]);
 
   const goToPrompt = () => {
     window.location.href = "#prompt";
@@ -85,6 +85,15 @@ function App() {
           <img src={elfeLicorne} alt='elfeLicorne' className="elfeLicorne" />
           <img src={elfePecheur} alt='elfePecheur' className="elfePecheur" />
         </div>
+      </div>
+      <div className="lets-go">
+        <button className="arrow-container" onClick={goToPrompt}>
+          <img className="arrow" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0yNCAxMmMwLTYuNjIzLTUuMzc3LTEyLTEyLTEycy0xMiA1LjM3Ny0xMiAxMiA1LjM3NyAxMiAxMiAxMiAxMi01LjM3NyAxMi0xMnptLTEgMGMwLTYuMDcxLTQuOTI5LTExLTExLTExcy0xMSA0LjkyOS0xMSAxMSA0LjkyOSAxMSAxMSAxMSAxMS00LjkyOSAxMS0xMXptLTExLjUgNC44MjhsLTMuNzYzLTQuNjA4LS43MzcuNjc5IDUgNi4xMDEgNS02LjExMi0uNzUzLS42NjYtMy43NDcgNC42MDR2LTExLjgyNmgtMXYxMS44Mjh6Ii8+PC9zdmc+" />
+        </button>
+        <span>
+          Pssst! À<br/>
+          ton tour! ✨
+        </span>
       </div>
     </div>
 
