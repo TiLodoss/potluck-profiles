@@ -258,14 +258,14 @@ p {
 		width: 40%;
 		position: relative;
 
+		> * {
+			position: absolute;
+		}
 		img {
 			width: 130px;
 			height: 130px;
 			border-radius: 100%;
 
-			> * {
-				position: absolute;
-			}
 
 			&.elfeGourmand {
 				top: 25px;
