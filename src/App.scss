@@ -26,15 +26,16 @@ body {
 }
 
 .container {
+	position: relative;
 	width: 100vw;
-	
+
 	&.intro {
 		padding: 50px 90px 50px 50px;
 		background: url(./assets/intro.png) no-repeat;
 		background-size: cover;
 		background-position-y: bottom;
 	}
-	
+
 	&.prompt-section {
 		background: url(./assets/background.png) no-repeat;
 		background-size: cover;
@@ -440,24 +441,37 @@ p {
 }
 
 .title {
-	color: white;
-	font-weight: 400;
+	font-weight: 300;
 	text-align: center;
 	position: relative;
-	background: linear-gradient(to bottom, white 60%, #949393);
-	background-clip: text;
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	text-transform: uppercase;
-	max-width: 700px;
+	max-width: 670px;
+	height: 185px;
 
-	&.project-name {
-		font-weight: 600;
-	}
-
-	p {
+	.project-name {
+		color: white;
 		font-size: 5rem;
+		line-height: 0.75;
 	}
+
+	.special-title {
+		&.top {
+			background: linear-gradient(to top, white 50%, #5e5d5d);
+			background-clip: text;
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		&.bottom {
+			background: linear-gradient(to bottom, white 50%, #5e5d5d);
+			background-clip: text;
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		font-family: 'Italiana',
+		sans-serif;
+	}
+
 }
 
 .grid-content {
@@ -534,7 +548,7 @@ p {
 
 .typewriter-container {
 	display: flex;
-	flex:1 ;
+	flex: 1;
 	flex-direction: row;
 	align-items: center;
 	padding: 80px;
@@ -554,6 +568,13 @@ p {
 	font-size: 70px;
 	height: 200px;
 
+	&.intro-example {
+		height: 50px;
+		font-size: 25px;
+		color: #5d777f;
+		width: 65%;
+	}
+
 	>input,
 	>.placeholder {
 		display: block;
@@ -561,14 +582,15 @@ p {
 		height: 100%;
 		background-color: transparent;
 		border: none;
-		font-family:  "Quantico", sans-serif;
+		font-family: "Quantico", sans-serif;
 	}
-	
+
 	>.placeholder {
 		max-width: 80%;
-		height: 100;
+		height: 100%;
 		text-align: center;
 		pointer-events: none;
+
 		@include typed("Un taekwondoïste 🥋️ joueur de Donjons et Dragons 🐲️",
 			"Le plus grand pêcheur du Saguenay 🎣️",
 			"La cheffe cuisto 🧁️ qui est reconnue pour ses pains aux bananes originaux",
@@ -579,7 +601,6 @@ p {
 	}
 
 	>input {
-
 		&:focus,
 		&:active {
 			+.placeholder {
@@ -609,15 +630,111 @@ p {
 	position: relative;
 
 	.examples {
-		background: white;
+		background: #dedbd8;
 		border-radius: 100px;
 		height: 500px;
+		font-size: 55px;
+		font-weight: 100;
+		color: black;
+		padding: 75px 25px 25px 80px;
+
+		.smaller-example {
+			font-size: 30px;
+			color: #5d777f;
+		}
+
+		.tags {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			margin-top: 50px;
+		}
 	}
 
-	.wreath {
+	.tree {
 		position: absolute;
-		width: 45%;
-		height: 200px;
-		bottom: 0;
+		width: 65%;
+		bottom: 23px;
+		left: -250px;
+	}
+
+	.deco {
+		position: absolute;
+		width: 35%;
+		bottom: 100px;
+		right: -4px;
+		border-radius: 100px;
+	}
+}
+
+.portrait-example {
+	display: flex;
+	flex-direction: column;
+	padding-top: 90px;
+	align-items: center;
+}
+
+.images-examples {
+	position: absolute;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	bottom: 0;
+	left: 0;
+	width: 700px;
+	height: 400px;
+	background: #a63939;
+	border-radius: 0 50px 50px 0;
+	color: white;
+	padding: 20px;
+
+	.details {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		align-items: start;
+		padding: 50px 0;
+		font-weight: 400;
+		width: 60%;
+		height: 100%;
+
+		span {
+			font-size: 20px;
+			font-weight: 100;
+		}
+	}
+
+	.images {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: 100%;
+		width: 40%;
+		position: relative;
+
+		img {
+			width: 130px;
+			height: 130px;
+			border-radius: 100%;
+
+			> * {
+				position: absolute;
+			}
+
+			&.elfeGourmand {
+				top: 25px;
+				right: 45px;
+			}
+
+			&.elfeLicorne {
+				top: 130px;
+				right: 90px;
+			}
+
+			&.elfePecheur {
+				bottom: 0;
+				left: 105px;
+			}
+		}
 	}
 }

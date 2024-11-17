@@ -5,8 +5,11 @@ import { Gift } from './gift';
 import Lottie  from 'lottie-react';
 import typingAnimation from './assets/typing-animation.json';
 import mac from './assets/mac.png';
-import wreath from './assets/wreath.png';
-import wreath2 from './assets/wreath.webp';
+import tree from './assets/christmas-tree.png';
+import deco from './assets/deco.png';
+import elfePecheur from './assets/elfe-pecheur.webp';
+import elfeGourmand from './assets/elfe-gourmand.webp';
+import elfeLicorne from './assets/elfe-licorne.webp';
 
 function App() {
   const [description, setDescription] = useState<string>("");
@@ -16,8 +19,8 @@ function App() {
   const openai = new OpenAI({
     apiKey: import.meta.env.VITE_OPENAPI_KEY,
     dangerouslyAllowBrowser: true,
+    
   });
-
   const generateImage = async () => {
     setLoadingImage(true);
     const finalDescription = description + " comme si c'était un elfe de Noël";
@@ -50,16 +53,32 @@ function App() {
     <div className="container intro">
       <div className="grid-content">
         <div className="title">
-          <p className="project-name">Le Miroir aux Mots</p>
+          <p className="project-name">Le <span className="special-title top">Miroir</span> aux <span className="special-title bottom">Mots</span></p>
         </div>
         <div className="examples-container">
           <div className="examples">
-            <div className="input-wrapper">
-              <input aria-label="Ask us anything" />
-              <span className="placeholder"></span>
+            Des portraits uniques créés à partir de simples mots.<br/>
+            <span className="smaller-example">Avec un brin de magie.</span>
+            <div className="portrait-example">
+              <div className="input-wrapper intro-example">
+                <input aria-label="Ask us anything" />
+                <span id="example-placeholder" className="placeholder example"></span>
+              </div>
             </div>
           </div>
-          <img src={wreath2} alt='wreath2' className="wreath" />
+          <img src={tree} alt='tree' className="tree" />
+          <img src={deco} alt='deco' className="deco" />
+        </div>
+      </div>
+      <div className="images-examples">
+        <div className="details">
+          Les Elfes du Père Noël personnalisés à votre goût<br/>
+          <span>Découvre ta famille comme tu ne l'avais vue.</span>
+        </div>
+        <div className="images">
+          <img src={elfeGourmand} alt='elfeGourmand' className="elfeGourmand" />
+          <img src={elfeLicorne} alt='elfeLicorne' className="elfeLicorne" />
+          <img src={elfePecheur} alt='elfePecheur' className="elfePecheur" />
         </div>
       </div>
     </div>
