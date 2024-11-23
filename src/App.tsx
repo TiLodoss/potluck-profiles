@@ -34,8 +34,8 @@ function App() {
       </div>
       <div className="images-examples">
         <div className="details">
-          Les Elfes du Père Noël personnalisés à votre goût<br/>
-          <span>Découvre ta famille comme tu ne l'avais vue.</span>
+          Découvre ta famille comme tu ne l'avais vue!<br/>
+          <span>Même de simples détails peuvent créer un portrait magique.</span>
         </div>
         <img src={tree} alt='tree' className="tree" />
       </div>

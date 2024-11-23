@@ -13,7 +13,7 @@ export type GeneratorResult = {
 
 export function ImageGenerator(): ReactElement {
   const [description, setDescription] = useState<string>("");
-  const [loadingImage, setLoadingImage] = useState<boolean>(true);
+  const [loadingImage, setLoadingImage] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState<string>("");
 
   const [results, setResults] = useState<GeneratorResult[]>([]);
