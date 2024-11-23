@@ -27,5 +27,23 @@
         position: absolute;
         bottom: 120px;
         right: 120px;
+        background: #D3B04E;
+        border-radius: 100px;
+    }
+}
+
+.content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.image-gallery {
+    display: flex;
+    justify-content: space-evenly;
+
+    img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
     }
 }

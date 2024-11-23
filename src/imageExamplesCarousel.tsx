@@ -1,4 +1,4 @@
-import {ReactElement, useState, useCallback, useEffect} from 'react';
+import {ReactElement, useState, useCallback} from 'react';
 import elfePecheur from './assets/elfes/elfe-pecheur.webp';
 import elfeGourmand from './assets/elfes/elfe-gourmand.webp';
 import elfeLicorne from './assets/elfes/elfe-licorne.webp';
