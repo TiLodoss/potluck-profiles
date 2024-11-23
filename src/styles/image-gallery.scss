@@ -1,0 +1,27 @@
+.image-gallery {
+    position: absolute;
+    bottom: 0;
+    width: 100vw;
+    white-space: nowrap;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+
+    img {
+        width: 68%;
+        height: 70%;
+        border-radius: 50%;
+        position: absolute;
+        top: 15%;
+        left: 15%;
+    }
+    
+    .image {
+        position: relative;
+        display: inline-block;
+        background-image: url('../assets/christmas-frame.jpg');
+        background-size: cover;
+        width: 500px;
+        height: 500px;
+        margin-right: 20px;
+    }
+}
