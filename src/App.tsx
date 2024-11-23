@@ -1,25 +1,16 @@
-import { useState, useMemo, useCallback } from 'react';
-import OpenAI from "openai";
 import './styles/App.scss';
 import './styles/typewriting.scss';
 import './styles/prompt.scss';
-import { Gift } from './gift';
 import tree from './assets/christmas-tree.png';
 import deco from './assets/deco.png';
-import elfePecheur from './assets/elfe-pecheur.webp';
-import elfeGourmand from './assets/elfe-gourmand.webp';
-import elfeLicorne from './assets/elfe-licorne.webp';
 import { ImageGenerator } from './imageGenerator';
+import { ImageExamplesCarousel } from './imageExamplesCarousel';
 
 function App() {
-  
-
   const goToPrompt = () => {
     window.location.href = "#prompt-section";
   };
 
-  
-  
   return <>
     <div className="container intro">
       <div className="grid-content">
@@ -32,16 +23,12 @@ function App() {
         </div>
         <div className="examples-container">
           <div className="examples">
-            Des portraits uniques créés à partir de simples mots.<br/>
-            <span className="smaller-example">Avec un brin de magie.</span>
-            <div className="portrait-example">
-              <div className="input-wrapper intro-example">
-                <input aria-label="Ask us anything" />
-                <span id="example-placeholder" className="placeholder example"></span>
-              </div>
+            <div className="text">
+              Des portraits uniques créés à partir de simples mots.<br/>
+              <span className="smaller-example">Avec un brin de magie.</span>
             </div>
+            <ImageExamplesCarousel />
           </div>
-          <img src={tree} alt='tree' className="tree" />
           <img src={deco} alt='deco' className="deco" />
         </div>
       </div>
@@ -50,11 +37,7 @@ function App() {
           Les Elfes du Père Noël personnalisés à votre goût<br/>
           <span>Découvre ta famille comme tu ne l'avais vue.</span>
         </div>
-        <div className="images">
-          <img src={elfeGourmand} alt='elfeGourmand' className="elfeGourmand" />
-          <img src={elfeLicorne} alt='elfeLicorne' className="elfeLicorne" />
-          <img src={elfePecheur} alt='elfePecheur' className="elfePecheur" />
-        </div>
+        <img src={tree} alt='tree' className="tree" />
       </div>
       <div className="lets-go">
         <button className="arrow-container" onClick={goToPrompt}>
