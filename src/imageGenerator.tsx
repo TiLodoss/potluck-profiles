@@ -13,7 +13,7 @@ export type GeneratorResult = {
 
 export function ImageGenerator(): ReactElement {
   const [description, setDescription] = useState<string>("");
-  const [loadingImage, setLoadingImage] = useState<boolean>(false);
+  const [loadingImage, setLoadingImage] = useState<boolean>(true);
   const [imageUrl, setImageUrl] = useState<string>("");
 
   const [results, setResults] = useState<GeneratorResult[]>([]);
@@ -44,7 +44,7 @@ export function ImageGenerator(): ReactElement {
   return <div id="prompt-section" className="container image-generator">
     <div className="content">
       {
-        loadingImage && <div className="generating input-wrapper">
+        loadingImage && <div className="generating">
           <div className="input-wrapper intro-example">
             <input aria-label="Ask us anything" />
             <span id="example-placeholder" className="placeholder example"></span>

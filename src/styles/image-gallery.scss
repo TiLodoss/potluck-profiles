@@ -23,5 +23,16 @@
         width: 500px;
         height: 500px;
         margin-right: 20px;
+
+        .description {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            color: white;
+            background: black;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+            padding: 25px 50px;
+        }
     }
 }
