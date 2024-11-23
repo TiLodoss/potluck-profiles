@@ -19,7 +19,7 @@
 
 .prompt-container {
     position: relative;
-    width: 40vw;
+    width: 55vw;
     height: 500px;
     padding: 100px;
 
@@ -37,13 +37,41 @@
     justify-content: space-between;
 }
 
-.image-gallery {
+.generating {
     display: flex;
-    justify-content: space-evenly;
+    width: 100vw;
+    justify-content: space-between;
+}
 
-    img {
-        width: 300px;
-        height: 300px;
-        border-radius: 50%;
+.generation-result {
+    display: flex;
+    width: 100vw;
+    height: 800px;
+
+    .left-content {
+        display: flex;
+        flex-direction: column;
+        padding: 150px;
+        width: 80%;
+
+        span {
+            font-size: 120px;
+            font-weight: 200;
+        }
+        
+        .reset {
+            height: 65px;
+            width: 340px;
+            background: chocolate;
+            margin-top: 25px;
+        }
     }
+
+    .generated-image {
+        width: 40%;
+        height: 80%;
+        border-radius: 50%;
+        margin: 30px;
+    }
+    
 }

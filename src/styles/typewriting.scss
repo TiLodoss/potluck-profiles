@@ -1,21 +1,17 @@
 @use 'typed' as typing;
 
 .input-wrapper {
-	color: black;
-	font-weight: 200;
+	color: white;
+	font-weight: 500;
 	display: flex;
-	flex-direction: column;
 	align-items: center;
-	justify-content: center;
+	justify-content: start;
 	font-size: 70px;
-	height: 200px;
-
-	&.intro-example {
-		height: 50px;
-		font-size: 25px;
-		color: #5d777f;
-		width: 65%;
-	}
+	height: 500px;
+	width: 75%;
+	font-size: 140px;
+	margin-top: 70px;
+	font-family: 'Italiana', sans-serif;
 
 	>input,
 	>.placeholder {
@@ -24,19 +20,15 @@
 		height: 100%;
 		background-color: transparent;
 		border: none;
-		font-family: "Quantico", sans-serif;
 	}
 
 	>.placeholder {
 		max-width: 80%;
 		height: 100%;
-		text-align: center;
+		text-align: left;
 		pointer-events: none;
 
-		@include typing.typed("Un taekwondoïste 🥋️ joueur de Donjons et Dragons 🐲️",
-			"Le plus grand pêcheur du Saguenay 🎣️",
-			"La cheffe cuisto 🧁️ qui est reconnue pour ses pains aux bananes originaux",
-			"Celui qui parle avec un drôle d'accent 🇫🇷️",
+		@include typing.typed("Le Miroir aux Mots prépare le portrait, sois patient! ✨",
 				1.5,
 				(caret-width: 2px,
 					caret-space: 2px));

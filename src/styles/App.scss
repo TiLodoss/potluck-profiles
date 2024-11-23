@@ -123,20 +123,6 @@ p {
 	filter: invert(1) sepia(1) saturate(1) hue-rotate(175deg);
 }
 
-.animation {
-	position: absolute;
-	width: 350px;
-	bottom: 350px
-}
-
-.generated-image {
-	position: absolute;
-	top: 70px;
-	width: 30%;
-	height: 65%;
-	border-radius: 50%;
-}
-
 .examples-container {
 	width: 800px;
 	height: 600px;
@@ -187,7 +173,7 @@ p {
 			display: flex;
 			justify-content: space-evenly;
 			padding-top: 20px;
-			
+
 			img {
 				width: 160px;
 				height: 160px;
