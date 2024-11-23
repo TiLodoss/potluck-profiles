@@ -32,7 +32,7 @@ function App() {
           <img src={deco} alt='deco' className="deco" />
         </div>
       </div>
-      <div className="images-examples">
+      <div className="info">
         <div className="details">
           Découvre ta famille comme tu ne l'avais vue!<br/>
           <span>Même de simples détails peuvent créer un portrait magique.</span>
