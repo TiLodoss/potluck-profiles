@@ -230,3 +230,22 @@ p {
 		margin-left: 70px;
 	}
 }
+
+@media (max-width: 1900px) {
+	.grid-content {
+		margin-top: 0px;
+	}
+
+	.generated-result {
+		padding: 70px;
+
+		.generated-image {
+			width: 50%;
+			height: 75%;
+		}
+	}
+
+	.lets-go {
+		bottom: 50px;
+	}
+}
