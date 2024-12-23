@@ -28,7 +28,7 @@ body {
 	height: 100vh;
 	
 	&.intro {
-		padding: 50px 115px 50px 75px;
+		padding: 30px 75px 30px 75px;
 		background: url(../assets/intro.png) no-repeat;
 		background-size: cover;
 		background-position-y: bottom;
@@ -173,7 +173,7 @@ p {
 	.deco {
 		position: absolute;
 		width: 28%;
-		top: -31px;
+		top: -28px;
 		right: 27px;
 		border-radius: 100px;
 		transform: rotate(-90deg);
@@ -246,6 +246,6 @@ p {
 	}
 
 	.lets-go {
-		bottom: 50px;
+		bottom: 40px;
 	}
 }
