@@ -25,8 +25,7 @@ export function ImageGenerator(): ReactElement {
 
   const generateImage = useCallback(async () => {
     setLoadingImage(true);
-    const finalDescription = description + " comme si c'était un elfe de Noël";
-    const image = await openai.images.generate({ prompt: finalDescription, model: "dall-e-3" });
+    const image = await openai.images.generate({ prompt: description, model: "dall-e-3" });
     if (image.data[0]?.url) {
       setImageUrl(image.data[0].url);
     }
@@ -54,15 +53,15 @@ export function ImageGenerator(): ReactElement {
       }
       {
         (!loadingImage && !imageUrl) && <div className="prompt-container">
-          <textarea id="description" className="prompt" placeholder="Décris la personne que tu as pigée de manière humoristique!" onChange={(event) => setDescription(event.target.value)}></textarea>
+          <textarea id="description" className="prompt" placeholder="Décrire un indice pour le cadeau de Noah!" onChange={(event) => setDescription(event.target.value)}></textarea>
           <button className="generate" onClick={generateImage}>Générer!</button>
         </div>
       }
       {
         imageUrl && <div className="generation-result">
           <div className="left-content">
-            <span className="generated-text">{description}</span>
-            <button className="reset" onClick={reset}>Générer une autre image</button>
+            <span className="generated-text">Voici ton indice!</span>
+            <button className="reset" onClick={reset}>Générer un autre indice</button>
           </div>
           <img className="generated-image" src={imageUrl} alt="Generated image" />
         </div>

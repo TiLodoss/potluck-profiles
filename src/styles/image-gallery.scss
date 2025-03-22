@@ -2,6 +2,7 @@
     position: absolute;
     bottom: 0;
     width: 100vw;
+    height: 50vh;
     white-space: nowrap;
     overflow-x: scroll;
     scroll-behavior: smooth;
@@ -20,8 +21,8 @@
         display: inline-block;
         background-image: url('../assets/christmas-frame.jpg');
         background-size: cover;
-        width: 500px;
-        height: 500px;
+        width: 30%;
+        height: 100%;
         margin-right: 20px;
 
         .description {

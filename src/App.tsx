@@ -24,20 +24,13 @@ function App() {
         <div className="examples-container">
           <div className="examples">
             <div className="text">
-              Des portraits uniques créés à partir de simples mots.<br/>
+              Découvre ton cadeau.<br/>
               <span className="smaller-example">Avec un brin de magie.</span>
             </div>
             <ImageExamplesCarousel />
           </div>
           <img src={deco} alt='deco' className="deco" />
         </div>
-      </div>
-      <div className="info">
-        <div className="details">
-          Découvre ta famille comme tu ne l'avais vue!<br/>
-          <span>Même de simples détails peuvent créer un portrait magique.</span>
-        </div>
-        <img src={tree} alt='tree' className="tree" />
       </div>
       <div className="lets-go">
         <button className="arrow-container" onClick={goToPrompt}>

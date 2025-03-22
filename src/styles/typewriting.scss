@@ -27,8 +27,9 @@
 		height: 100%;
 		text-align: left;
 		pointer-events: none;
+		color: black;
 
-		@include typing.typed("Le Miroir aux Mots prépare le portrait, sois patient.e! ✨",
+		@include typing.typed("Le Miroir aux Mots prépare l'indice, sois patient.e! ✨",
 				1.5,
 				(caret-width: 2px,
 					caret-space: 2px));

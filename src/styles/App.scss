@@ -29,13 +29,13 @@ body {
 	
 	&.intro {
 		padding: 30px 75px 30px 75px;
-		background: url(../assets/intro.png) no-repeat;
+		background: url(../assets/intro2.jpg) no-repeat;
 		background-size: cover;
 		background-position-y: bottom;
 	}
 
 	&.image-generator {
-		background: url(../assets/background.png) no-repeat;
+		background: url(../assets/background2.jpg) no-repeat;
 		background-size: cover;
 		background-position-y: center;
 	}
@@ -66,6 +66,7 @@ p {
 	text-align: center;
 	position: relative;
 	max-width: 670px;
+	padding-top: 100px;
 
 	.project-name {
 		color: white;
@@ -219,7 +220,7 @@ p {
 .lets-go {
 	position: absolute;
 	bottom: 100px;
-	right: 150px;
+	left: 40px;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
