@@ -19,7 +19,7 @@ export function ImageGenerator(): ReactElement {
   const [results, setResults] = useState<GeneratorResult[]>([]);
 
   const openai = useMemo(() => new OpenAI({
-    apiKey: import.meta.env.VITE_OPENAPI_KEY,
+    apiKey: import.meta.env.VITE_OPENAPI_KEY ?? "no key provided",
     dangerouslyAllowBrowser: true,
   }), []);
 
