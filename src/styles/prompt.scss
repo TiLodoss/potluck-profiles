@@ -12,67 +12,130 @@
     
     background: white;
     color: black;
-    font-size: 25px;
-    padding: 50px;
+    font-size: clamp(1rem, 2vw, 1.55rem);
+    padding: clamp(20px, 4vw, 50px);
     border-radius: 20px;
 }
 
 .prompt-container {
     position: relative;
-    width: 55vw;
-    height: 500px;
-    padding: 100px;
+    width: min(960px, 92vw);
+    height: clamp(280px, 56vh, 500px);
+    padding: clamp(20px, 8vw, 100px);
     margin: auto;
 
     button.generate {
         position: absolute;
-        bottom: 120px;
-        right: 120px;
+        bottom: clamp(26px, 9vw, 120px);
+        right: clamp(26px, 9vw, 120px);
         background: #D3B04E;
         border-radius: 100px;
+        color: #1f1306;
+        border: none;
     }
 }
 
 .content {
     display: flex;
     justify-content: space-between;
+    width: 100%;
 }
 
 .generating {
     display: flex;
     width: 100vw;
     justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(16px, 4vw, 50px);
 }
 
 .generation-result {
     display: flex;
     width: 100vw;
-    height: 800px;
+    min-height: 700px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 
     .left-content {
         display: flex;
         flex-direction: column;
-        padding: 150px;
+        padding: clamp(24px, 8vw, 150px);
         width: 80%;
 
         span {
-            font-size: 120px;
+            font-size: clamp(2rem, 7vw, 7.5rem);
             font-weight: 200;
+            line-height: 0.95;
         }
         
         .reset {
             height: 65px;
-            width: 340px;
+            width: min(340px, 100%);
             background: chocolate;
             margin-top: 25px;
         }
     }
 
     .generated-image {
-        width: 40%;
-        height: 80%;
+        width: min(42vw, 540px);
+        aspect-ratio: 1;
         border-radius: 50%;
-        margin: 30px;
+        margin: clamp(10px, 3vw, 30px);
+        object-fit: cover;
     }
     
+}
+
+@media (max-width: 1024px) {
+    .generation-result {
+        min-height: auto;
+        padding: 30px 18px 20px;
+
+        .left-content {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .generated-image {
+            width: min(52vw, 460px);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .prompt-container {
+        width: 100%;
+        padding: 18px;
+        height: 72vh;
+
+        button.generate {
+            right: 34px;
+            bottom: 34px;
+        }
+    }
+
+    .generating {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .generation-result {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+
+        .left-content {
+            align-items: center;
+
+            span {
+                text-align: center;
+            }
+        }
+
+        .generated-image {
+            width: min(82vw, 380px);
+        }
+    }
 }

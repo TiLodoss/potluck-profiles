@@ -8,6 +8,22 @@
 	margin-right: 10rem;
 }
 
+@media (max-width: 1024px) {
+	.gift {
+		transform: scale(0.8);
+		transform-origin: center;
+		margin-right: 0;
+		margin-bottom: 8rem;
+	}
+}
+
+@media (max-width: 768px) {
+	.gift {
+		transform: scale(0.62);
+		margin-bottom: 0;
+	}
+}
+
 .gift__bow,
 .gift__bow-center,
 .gift__bow-left,
