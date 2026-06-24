@@ -34,7 +34,7 @@ function App() {
       </div>
       <div className="info">
         <div className="details">
-          Découvre ta famille comme tu ne l'avais vue!<br/>
+          Découvre ta famille comme tu ne l'a jamais vue!<br/>
           <span>Même de simples détails peuvent créer un portrait magique.</span>
         </div>
         <img src={tree} alt='tree' className="tree" />
