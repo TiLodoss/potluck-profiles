@@ -1,10 +1,80 @@
-# Potluck Profiles
-Vous vous êtes déjà tiré les cheveux, en essayant de trouver une manière originale de décrire un membre de votre famille, lors d'une pige de cadeaux?  
+# Le Miroir aux Mots
 
-Vous vous êtes déjà demandés comment rendre un tour de table le plus interactif possible, pour introduire de nouveaux collègues?  
+Une app qui transforme une description drôle en portrait généré par IA.
 
-**Potluck Profiles** est l'app qu'il vous faut! 
+En gros:
+- Tu décris la personne pigée (avec amour, un peu de chaos, et une touche d'exagération).
+- L'app envoie le prompt à un modèle d'image.
+- Tu obtiens un portrait de style festif.
+- Tu peux enchaîner plusieurs portraits pour constituer une mini galerie.
 
+Parfait pour:
+- une pige de cadeaux de Noel,
+- un icebreaker d'equipe,
+- ou simplement prouver que ton oncle peut vraiment ressembler a un elfe cosmique.
 
-# Notes
-Design inspiré de : https://dribbble.com/shots/24175820-Landing-Page-for-Construction-Company
+## Fonctionnalites
+
+- Landing page illustree avec carousel d'exemples.
+- Zone de prompt en francais.
+- Generation d'image via OpenAI (DALL-E 3).
+- Etat de chargement avec animation cadeau.
+- Galerie des resultats deja generes dans la session.
+
+## Mise en route
+
+### 1) Installer les dependances
+
+```bash
+yarn install
+```
+
+### 2) Configurer la cle API
+
+Creer un fichier .env a la racine du projet avec:
+
+```env
+VITE_OPENAPI_KEY=ta_cle_openai
+```
+
+Note: le code lit actuellement la variable VITE_OPENAPI_KEY.
+
+### 3) Lancer en local
+
+```bash
+yarn dev
+```
+
+Puis ouvrir l'URL affichee dans le terminal (souvent http://localhost:5173).
+
+## Section Tech
+
+### Stack
+
+- React 18 + TypeScript
+- Vite 5
+- Sass (sass-embedded)
+- OpenAI SDK (generation d'images)
+- ESLint 9
+
+### Scripts
+
+```bash
+yarn dev      # serveur de dev Vite
+yarn build    # build TypeScript + Vite
+yarn preview  # previsualiser le build
+yarn lint     # lint du projet
+```
+
+### Structure rapide
+
+- src/App.tsx: page d'accueil et transition vers la zone de prompt.
+- src/imageGenerator.tsx: gestion du prompt, appel API OpenAI, affichage du resultat.
+- src/imageGallery.tsx: galerie des generations de la session.
+- src/gift.tsx: animation cadeau pendant le chargement.
+- styles/: styles Sass par section/composant.
+
+## Notes
+
+- Design inspire de: https://dribbble.com/shots/24175820-Landing-Page-for-Construction-Company
+- Cette app est orientee demo/prototype (cle API exposee cote navigateur via Vite).
