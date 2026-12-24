@@ -40,8 +40,8 @@ Le terminal affiche le lien de l'écran principal (animateur) et celui des tél�
 Pour ouvrir l'accès aux téléphones, puis le fermer après la soirée :
 
 ```bash
-tailscale funnel --bg 5173
-tailscale funnel reset
+sudo tailscale funnel --bg 5173
+sudo tailscale funnel reset
 ```
 
 ### Répéter gratuitement

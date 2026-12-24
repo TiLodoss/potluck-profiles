@@ -8,6 +8,20 @@ Le plus récent en premier. À relire avant de commencer chaque sprint.
 - Avant chaque merge : `yarn test`, `yarn lint`, `yarn build`, puis le parcours dans un navigateur à plusieurs tailles d'écran.
 - Les essais se font avec `SIMULATION=1`, sauf quelques vraies générations.
 
+## Sprint 4 : répétition (partie automatique terminée)
+
+Corrigé après une relecture indépendante :
+
+- Un double clic sur « Ouvrir le cadeau » révélait aussi le nom. Il faut maintenant une seconde entre deux étapes.
+- Un téléphone pouvait rester bloqué sur l'écran d'erreur après une coupure ou un portrait retiré.
+- « zoe » passait la vérification du prénom « Zoé ». Les accents, majuscules et traits d'union sont maintenant ignorés.
+- Un formulaire envoyé deux fois ne crée plus qu'un portrait.
+- Un problème de disque n'arrête plus le serveur.
+- `PUBLIC_URL` est vérifié au démarrage.
+- Si OpenAI limite le nombre d'images par minute, le serveur attend et réessaie seul.
+
+**Reste à faire par l'animateur** : ouvrir Funnel (demande `sudo`), essayer avec de vrais téléphones et la télé, puis suivre la liste du [sprint 4](sprint-4-repetition.md).
+
 ## Sprint 3 : écran principal (terminé)
 
 - Salon, tour d'un donneur et galerie dans `src/ecran/`. Les téléphones ne téléchargent pas ce code.

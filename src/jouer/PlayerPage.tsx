@@ -92,7 +92,13 @@ export function PlayerPage() {
       setEditing(false);
       window.scrollTo(0, 0);
     } catch (problem) {
-      setError(getMessage(problem));
+      if (ticket && problem instanceof ApiError && (problem.status === 404 || problem.status === 409)) {
+        // Déjà relancé ou retiré par l'animateur: on redemande l'état réel au serveur
+        setPortrait(null);
+        setEditing(false);
+      } else {
+        setError(getMessage(problem));
+      }
     } finally {
       setSending(false);
     }

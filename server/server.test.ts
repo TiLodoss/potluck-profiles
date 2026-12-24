@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -9,7 +9,7 @@ import OpenAI from 'openai';
 import type { GiverPortrait, HostState } from '../shared/types.ts';
 import { createApp } from './app.ts';
 import { containsName, Game } from './game.ts';
-import { getErrorMessage, type GenerateImage } from './openai.ts';
+import { getErrorMessage, waitOutRateLimit, type GenerateImage } from './openai.ts';
 
 let folder: string;
 let closers: (() => void)[];
@@ -92,6 +92,9 @@ test('le nom est repéré seulement comme mot entier', () => {
   assert.ok(containsName('Sacré Zoé!', 'Zoé'));
   assert.ok(!containsName('Une luciole', 'Luc'));
   assert.ok(containsName('J.-P. (bis) rit', 'J.-P. (bis)'));
+  assert.ok(containsName('zoe danse', 'Zoé'));
+  assert.ok(containsName('Ce marc andré!', 'Marc-André'));
+  assert.ok(!containsName('Chante faux', '🎅'));
 });
 
 test("le nom n'est jamais envoyé au générateur", async () => {
@@ -163,7 +166,7 @@ test('au plus 3 générations en même temps, et 20 portraits', async () => {
     running--;
     return Buffer.from('x');
   });
-  for (let i = 0; i < 20; i++) assert.equal((await send()).status, 201);
+  for (let i = 0; i < 20; i++) assert.equal((await send({ giver: `Donneur ${i}` })).status, 201);
   assert.equal((await send()).status, 409);
   const allReady = () => game.forHost().every((portrait) => portrait.status === 'ready');
   await waitFor(allReady);
@@ -203,6 +206,37 @@ test('un portrait retiré quitte la partie mais reste sur le disque', async () =
   assert.equal(game.party.turn, null);
   assert.equal((await call('GET', `/api/portraits/${portrait.id}`, token)).status, 404);
   assert.ok(readdirSync(folder).includes(`${portrait.id}.webp`));
+});
+
+test('le même formulaire envoyé deux fois ne crée qu\'un portrait', async () => {
+  let calls = 0;
+  const { send, game } = await start(async () => { calls++; return Buffer.from('x'); });
+  const first = (await send()).json;
+  assert.deepEqual((await send()).json.token, first.token);
+  await waitFor(() => game.get(first.portrait.id).status === 'ready');
+  assert.equal(calls, 1);
+});
+
+test('la partie continue si le dossier disparaît', async () => {
+  const { send, game } = await start();
+  rmSync(folder, { recursive: true });
+  const { portrait } = (await send()).json;
+  await waitFor(() => game.get(portrait.id).status === 'failed');
+  mkdirSync(folder);
+});
+
+test('seules les limites de rythme sont relancées', async () => {
+  const run = async (code: string, failures: number) => {
+    let calls = 0;
+    const result = await waitOutRateLimit(async () => {
+      if (++calls <= failures) throw OpenAI.APIError.generate(429, { error: { code } }, undefined, new Headers());
+      return 'ok';
+    }, 1).catch(() => 'échec');
+    return { result, calls };
+  };
+  assert.deepEqual(await run('rate_limit_exceeded', 2), { result: 'ok', calls: 3 });
+  assert.deepEqual(await run('rate_limit_exceeded', 99), { result: 'échec', calls: 8 });
+  assert.deepEqual(await run('credit_balance_exhausted', 1), { result: 'échec', calls: 1 });
 });
 
 test("les erreurs d'OpenAI ont un message clair", () => {

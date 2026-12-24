@@ -18,6 +18,11 @@ if (!simulation && !apiKey) {
 
 // Les faux portraits ont leur propre dossier, pour ne pas se mêler à la vraie soirée
 const folder = resolve(root, 'portraits', simulation ? 'simulation' : '');
+if (!/^https?:\/\/[^/]+$/.test(publicUrl)) {
+  console.error('PUBLIC_URL doit ressembler à https://ma-machine.mon-reseau.ts.net dans le fichier .env.');
+  process.exit(1);
+}
+
 const generateImage = simulation
   ? createSimulatedGenerator(Number(process.env.SIMULATION_DELAY_MS ?? 5000))
   : createImageGenerator(apiKey);

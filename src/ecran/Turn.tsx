@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { HostPortrait, HostState, TurnStep } from '../../shared/types';
 import { imageUrl } from '../api';
 import { Gift } from '../Gift';
@@ -12,6 +12,8 @@ const NEXT_LABELS: Record<TurnStep, string> = {
 // PageUp et PageDown sont les touches des télécommandes de présentation
 const NEXT_KEYS = [' ', 'Enter', 'ArrowRight', 'PageDown'];
 const PREVIOUS_KEYS = ['ArrowLeft', 'PageUp'];
+// Un double clic ouvrirait le cadeau et révélerait le nom du même coup
+const MIN_STEP_MS = 1000;
 
 type TurnProps = {
   portrait: HostPortrait;
@@ -25,7 +27,13 @@ export function Turn({ portrait, step, token, onChange }: TurnProps) {
   const opened = step !== 'gift';
   const longText = (portrait.description?.length ?? 0) > 180;
 
+  const stepStart = useRef(0);
+  useEffect(() => {
+    stepStart.current = Date.now();
+  }, [step]);
+
   const move = useCallback((offset: 1 | -1) => {
+    if (offset === 1 && Date.now() - stepStart.current < MIN_STEP_MS) return;
     const next = STEPS[STEPS.indexOf(step) + offset];
     onChange(next ? { id, step: next } : null);
   }, [id, step, onChange]);
