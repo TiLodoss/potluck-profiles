@@ -2,14 +2,22 @@
 
 **But** : zéro surprise pendant la fête. À faire le 25 au matin. **Après 11 h, on ne touche plus au code**, sauf pour un problème bloquant.
 
-## Répétition
+## Déjà vérifié automatiquement
+
+- [x] Soirée simulée de 10 donneurs dans Chromium, Firefox et WebKit (le moteur de Safari)
+- [x] Connexion coupée puis rétablie pendant l'attente
+- [x] Redémarrage du serveur au milieu de la révélation
+- [x] Un vrai portrait de bout en bout dans le container : 29 secondes, environ 0,04 $ US
+- [x] Relecture indépendante du code, tous les problèmes trouvés sont corrigés
+
+## Répétition avec de vrais appareils
 
 - [ ] Partie complète avec au moins deux vrais téléphones et de vraies générations
 - [ ] Couper puis rétablir la connexion d'un téléphone pendant l'attente
 - [ ] Redémarrer le container au milieu de la révélation
 - [ ] Essayer le dernier recours (`/jouer` sur l'ordinateur)
-- [ ] Vérifier le coût réel par portrait et les crédits restants
-- [ ] Vider `portraits/` des essais, après avoir mis de côté ce qui vaut la peine
+- [ ] Vérifier les crédits restants et la limite d'images par minute du compte OpenAI
+- [ ] Arrêter le container, puis vider `portraits/` des essais (commandes dans le README)
 
 ## Une heure avant la fête
 
@@ -35,4 +43,4 @@
 ## Après la fête
 
 - [ ] Copier `portraits/` en lieu sûr
-- [ ] Fermer Funnel : `tailscale funnel reset`
+- [ ] Fermer Funnel : `sudo tailscale funnel reset`

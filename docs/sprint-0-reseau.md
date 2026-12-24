@@ -7,9 +7,9 @@
 Funnel donne à l'app une adresse HTTPS publique et stable. Les invités n'ont rien à installer, et ça fonctionne sur n'importe quel Wi-Fi ou en données cellulaires. Approche déjà éprouvée sur un autre projet.
 
 ```bash
-tailscale funnel --bg 5173   # ouvrir
-tailscale funnel status      # voir l'adresse
-tailscale funnel reset       # fermer après la fête
+sudo tailscale funnel --bg 5173   # ouvrir
+tailscale funnel status           # voir l'adresse
+sudo tailscale funnel reset       # fermer après la fête
 ```
 
 Le port Docker reste limité à `127.0.0.1` : Funnel relaie la connexion depuis l'ordinateur. L'animateur ouvre l'écran principal directement sur `http://localhost:5173`.

@@ -73,6 +73,10 @@ export class Game extends EventEmitter<{ change: [] }> {
     const giver = readText(input.giver, 40, 'Écris ton prénom');
     const recipient = readText(input.recipient, 40, 'Écris le prénom de la personne pigée');
     const { theme, description } = readRequest(input, recipient);
+    // Même formulaire renvoyé, par exemple après une réponse perdue: un seul portrait
+    const duplicate = this.active().find((portrait) =>
+      portrait.giver === giver && portrait.recipient === recipient && portrait.description === description);
+    if (duplicate) return duplicate;
     if (this.active().length >= MAX_PORTRAITS) {
       throw new GameError(409, "Le nombre maximum de portraits est atteint. Préviens l'animateur.");
     }
@@ -203,8 +207,13 @@ export class Game extends EventEmitter<{ change: [] }> {
   // Écrit à côté puis renomme, pour ne jamais laisser un fichier à moitié écrit
   private write(file: string, content: unknown): void {
     const path = join(this.folder, file);
-    writeFileSync(`${path}.tmp`, JSON.stringify(content, null, 2));
-    renameSync(`${path}.tmp`, path);
+    try {
+      writeFileSync(`${path}.tmp`, JSON.stringify(content, null, 2));
+      renameSync(`${path}.tmp`, path);
+    } catch (error) {
+      // La partie continue en mémoire plutôt que de s'arrêter en pleine fête
+      console.error('Sauvegarde impossible:', error);
+    }
   }
 }
 
@@ -234,6 +243,12 @@ function readRequest(input: Record<string, unknown>, recipient: string) {
 }
 
 export function containsName(text: string, name: string): boolean {
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+  const words = simplify(name);
+  return words.trim() !== '' && simplify(text).includes(words);
+}
+
+/** « Marc-André » et « marc andre » deviennent tous deux « marc andre », entourés d'espaces */
+function simplify(text: string): string {
+  const words = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu);
+  return ` ${(words ?? []).join(' ')} `;
 }
