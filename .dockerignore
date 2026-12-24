@@ -2,6 +2,9 @@
 .vscode
 .idea
 node_modules
+portraits
+archives
+docs
 dist
 *.tsbuildinfo
 *.log

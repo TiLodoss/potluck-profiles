@@ -6,92 +6,82 @@ En gros:
 - Tu décris la personne pigée (avec amour, un peu de chaos, et une touche d'exagération).
 - L'app envoie le prompt à un modèle d'image.
 - Tu obtiens un portrait de style festif.
-- Tu peux enchaîner plusieurs portraits pour constituer une mini galerie.
+- Tout le monde essaie de deviner de qui il s'agit.
 
 Parfait pour:
 - une pige de cadeaux de Noel,
 - un icebreaker d'equipe,
 - ou simplement prouver que ton oncle peut vraiment ressembler a un elfe cosmique.
 
-## Fonctionnalites
+## Le jeu
 
-- Landing page illustree avec carousel d'exemples.
-- Zone de prompt en francais.
-- Generation d'image via OpenAI (gpt-image-2.6-sunburst).
-- Etat de chargement avec animation cadeau.
-- Galerie des resultats deja generes dans la session.
+1. L'écran principal affiche un code QR.
+2. Chaque donneur le scanne, choisit un thème et décrit la personne qu'il a pigée.
+3. L'IA crée un portrait.
+4. Chacun passe à son tour : le portrait apparaît, tout le monde devine, puis le nom est révélé.
 
 ## Mise en route
 
-### 1) Installer les dependances
+### 1) Configurer
+
+Copier `.env.example` vers `.env`, puis remplir :
+
+- `OPENAI_API_KEY` : la clé OpenAI, lue par le serveur seulement
+- `PUBLIC_URL` : l'adresse que les téléphones utilisent (Tailscale Funnel)
+
+### 2) Lancer
 
 ```bash
-yarn install
+docker compose up --build
 ```
 
-### 2) Configurer la cle API
+Le terminal affiche le lien de l'écran principal (animateur) et celui des téléphones.
 
-Creer un fichier .env a la racine du projet avec:
-
-```env
-VITE_OPENAPI_KEY=ta_cle_openai
-```
-
-Note: le code lit actuellement la variable VITE_OPENAPI_KEY.
-
-### 3) Lancer en local
+Pour ouvrir l'accès aux téléphones, puis le fermer après la soirée :
 
 ```bash
-yarn dev
+tailscale funnel --bg 5173
+tailscale funnel reset
 ```
 
-Puis ouvrir l'URL affichee dans le terminal (souvent http://localhost:5173).
+### Répéter gratuitement
 
-### Avec Docker
-
-Le fichier .env doit exister (etape 2). Pas besoin de Node ni de Yarn sur la machine.
+Ce mode utilise de faux portraits, sans appeler OpenAI, et les garde à part dans `portraits/simulation/` :
 
 ```bash
-docker compose up
+SIMULATION=1 docker compose up --build
 ```
 
-Puis ouvrir http://localhost:5173. Les changements dans le code sont appliques a chaud.
+### Les portraits
 
-Apres un changement dans package.json ou yarn.lock:
+Ils sont sauvegardés dans `portraits/`, avec toute la partie : un redémarrage reprend au même endroit. Pour commencer une nouvelle soirée, arrêter le container puis archiver le contenu :
 
 ```bash
-docker compose up --build -V
+docker compose down
+mkdir -p archives/noel && mv portraits/* archives/noel/
 ```
 
-## Section Tech
+## Développement
 
-### Stack
-
-- React 18 + TypeScript
-- Vite 5
-- Sass (sass-embedded)
-- OpenAI SDK (generation d'images)
-- ESLint 9
-
-### Scripts
+Avec Node 24 et Yarn, dans deux terminaux :
 
 ```bash
-yarn dev      # serveur de dev Vite
-yarn build    # build TypeScript + Vite
-yarn preview  # previsualiser le build
-yarn lint     # lint du projet
+yarn dev:server   # API sur http://localhost:5173 (SIMULATION=1 pour les faux portraits)
+yarn dev          # interface avec hot reload sur http://localhost:5174
 ```
 
-### Structure rapide
+Vérifications :
 
-- src/App.tsx: page d'accueil et transition vers la zone de prompt.
-- src/imageGenerator.tsx: gestion du prompt, appel API OpenAI, affichage du resultat.
-- src/imageError.ts: messages d'erreur affiches quand la generation echoue.
-- src/imageGallery.tsx: galerie des generations de la session.
-- src/gift.tsx: animation cadeau pendant le chargement.
-- styles/: styles Sass par section/composant.
+```bash
+yarn test    # tests du serveur
+yarn lint
+yarn build
+```
 
-## Notes
+### Structure
 
-- Design inspire de: https://dribbble.com/shots/24175820-Landing-Page-for-Construction-Company
-- Cette app est orientee demo/prototype (cle API exposee cote navigateur via Vite).
+- `src/` : interface (React, Vite)
+- `server/` : serveur (Express) : partie, sauvegarde, appels OpenAI
+- `server/themes.ts` : les thèmes et leurs consignes, faciles à modifier
+- `shared/types.ts` : types partagés entre les deux
+- `docs/` : plan des sprints et avancement
