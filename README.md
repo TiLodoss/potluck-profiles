@@ -47,6 +47,22 @@ yarn dev
 
 Puis ouvrir l'URL affichee dans le terminal (souvent http://localhost:5173).
 
+### Avec Docker
+
+Le fichier .env doit exister (etape 2). Pas besoin de Node ni de Yarn sur la machine.
+
+```bash
+docker compose up
+```
+
+Puis ouvrir http://localhost:5173. Les changements dans le code sont appliques a chaud.
+
+Apres un changement dans package.json ou yarn.lock:
+
+```bash
+docker compose up --build -V
+```
+
 ## Section Tech
 
 ### Stack
