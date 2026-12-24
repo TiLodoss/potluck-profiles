@@ -8,6 +8,15 @@ Le plus récent en premier. À relire avant de commencer chaque sprint.
 - Avant chaque merge : `yarn test`, `yarn lint`, `yarn build`, puis le parcours dans un navigateur à plusieurs tailles d'écran.
 - Les essais se font avec `SIMULATION=1`, sauf quelques vraies générations.
 
+## Sprint 3 : écran principal (terminé)
+
+- Salon, tour d'un donneur et galerie dans `src/ecran/`. Les téléphones ne téléchargent pas ce code.
+- Touches : espace, Entrée, → ou Page suivante pour avancer, ← ou Page précédente pour reculer, Échap pour revenir au salon. Une télécommande de présentation fonctionne.
+- Le jeton de l'animateur est retiré de l'adresse dès l'ouverture, pour ne pas apparaître sur la télé.
+- Soirée simulée de 10 donneurs, du salon à la galerie, avec une recharge et un redémarrage du serveur en pleine révélation. Aucun nom reçu avant sa révélation.
+- Vérifié à 390, 768, 1024, 1280 et 1920 px. À 1280 et 1920, tout tient sans défiler, même avec 10 donneurs et une description de 500 caractères.
+- Parcours du téléphone revérifié : aucune régression.
+
 ## Sprint 2 : téléphone et nouveau style (terminé)
 
 - L'ancienne interface, Sass et environ 13 Mo d'images sont retirés. Tout reste dans l'historique git. L'app complète pèse maintenant moins de 300 Ko.

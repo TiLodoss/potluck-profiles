@@ -24,15 +24,15 @@ L'animateur avance avec la barre d'espace, la flèche droite ou un clic, donc un
 
 ## Tâches
 
-- [ ] Construire les trois moments avec le style du sprint 2
-- [ ] Lire l'adresse des téléphones dans `PUBLIC_URL` (`.env`) pour créer le code QR
-- [ ] Reprendre exactement au même endroit après une recharge ou un redémarrage
-- [ ] Permettre de revenir en arrière d'une étape
-- [ ] Permettre de retirer un portrait en double ou envoyé par erreur
-- [ ] Respecter le réglage « réduire les animations »
+- [x] Construire les trois moments avec le style du sprint 2
+- [x] Lire l'adresse des téléphones dans `PUBLIC_URL` (`.env`) pour créer le code QR
+- [x] Reprendre exactement au même endroit après une recharge ou un redémarrage
+- [x] Permettre de revenir en arrière d'une étape
+- [x] Permettre de retirer un portrait en double ou envoyé par erreur
+- [x] Respecter le réglage « réduire les animations »
 
 ## Terminé quand
 
-- [ ] Une partie simulée de 10 donneurs va du salon à la galerie sans intervention
-- [ ] Le nom n'apparaît dans aucune donnée reçue par l'écran avant sa révélation
-- [ ] Tout est lisible à 3 mètres, à 1280 × 720 et à 1920 × 1080
+- [x] Une partie simulée de 10 donneurs va du salon à la galerie sans intervention
+- [x] Le nom n'apparaît dans aucune donnée reçue par l'écran avant sa révélation
+- [x] Tout est lisible à 3 mètres, à 1280 × 720 et à 1920 × 1080
