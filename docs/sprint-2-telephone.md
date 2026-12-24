@@ -19,13 +19,13 @@
 
 ## Tâches
 
-- [ ] Créer les variables de style et les composants de base (bouton, carte, champ, message d'erreur)
-- [ ] Construire les cinq étapes
-- [ ] Retrouver sa place après une recharge ou un téléphone verrouillé
-- [ ] Lire le code de soirée dans le lien du code QR, sans que l'invité ait à le taper
-- [ ] Afficher les erreurs avec un bouton « Réessayer », sans perdre le texte
-- [ ] Convertir les images conservées en WebP et retirer les autres (environ 13 Mo aujourd'hui)
-- [ ] Remplacer l'ancienne page d'accueil et ses styles
+- [x] Créer les variables de style et les composants de base (bouton, carte, champ, message d'erreur)
+- [x] Construire les cinq étapes
+- [x] Retrouver sa place après une recharge ou un téléphone verrouillé
+- [x] Lire le code de soirée dans le lien du code QR, sans que l'invité ait à le taper
+- [x] Afficher les erreurs avec un bouton « Réessayer », sans perdre le texte
+- [x] Convertir les images conservées en WebP et retirer les autres (environ 13 Mo aujourd'hui)
+- [x] Remplacer l'ancienne page d'accueil et ses styles
 
 ## Problèmes actuels à ne pas reproduire
 
@@ -37,8 +37,8 @@
 
 ## Terminé quand
 
-- [ ] Le parcours complet passe à 360, 390, 768 et 844 (paysage) px de large, sans défilement horizontal
-- [ ] Le bouton principal reste accessible quand le clavier est ouvert
-- [ ] Le contraste des textes est d'au moins 4,5:1
-- [ ] La première page pèse moins de 500 Ko
+- [x] Le parcours complet passe à 360, 390, 768 et 844 (paysage) px de large, sans défilement horizontal
+- [x] Le bouton principal reste accessible quand le clavier est ouvert
+- [x] Le contraste des textes est d'au moins 4,5:1
+- [x] La première page pèse moins de 500 Ko
 - [ ] Essai réussi sur un vrai iPhone et un vrai Android, si possible
