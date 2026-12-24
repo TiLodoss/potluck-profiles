@@ -1,5 +1,7 @@
+import { PlayerPage } from './jouer/PlayerPage';
+
 function App() {
-  return <p>Le nouveau parcours arrive au sprint 2.</p>;
+  return <PlayerPage />;
 }
 
 export default App;

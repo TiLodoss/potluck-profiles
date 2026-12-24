@@ -8,6 +8,16 @@ Le plus récent en premier. À relire avant de commencer chaque sprint.
 - Avant chaque merge : `yarn test`, `yarn lint`, `yarn build`, puis le parcours dans un navigateur à plusieurs tailles d'écran.
 - Les essais se font avec `SIMULATION=1`, sauf quelques vraies générations.
 
+## Sprint 2 : téléphone et nouveau style (terminé)
+
+- L'ancienne interface, Sass et environ 13 Mo d'images sont retirés. Tout reste dans l'historique git. L'app complète pèse maintenant moins de 300 Ko.
+- Couleurs et composants partagés dans `src/styles/base.css`, à réutiliser pour l'écran principal.
+- Parcours du donneur dans `src/jouer/`. Le brouillon et le portrait survivent à une recharge de la page.
+- Vérifié à 360, 390, 768, 844 (paysage) et 1280 px : aucun débordement, aucun problème d'accessibilité détecté par axe.
+- Vérifié aussi : nom écrit dans la description, échec puis nouvel essai, connexion coupée, double clic, mauvais code, plusieurs joueurs sur le même appareil.
+
+**Reste à faire par l'animateur** : essayer sur un vrai iPhone et un vrai Android.
+
 ## Sprint 1 : serveur et thèmes (terminé)
 
 - Serveur Express lancé directement par Node 24, sans étape de compilation. L'app compilée et l'API partagent le port 5173.
