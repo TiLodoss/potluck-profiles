@@ -17,7 +17,7 @@ Parfait pour:
 
 - Landing page illustree avec carousel d'exemples.
 - Zone de prompt en francais.
-- Generation d'image via OpenAI (DALL-E 3).
+- Generation d'image via OpenAI (gpt-image-2.6-sunburst).
 - Etat de chargement avec animation cadeau.
 - Galerie des resultats deja generes dans la session.
 
@@ -86,6 +86,7 @@ yarn lint     # lint du projet
 
 - src/App.tsx: page d'accueil et transition vers la zone de prompt.
 - src/imageGenerator.tsx: gestion du prompt, appel API OpenAI, affichage du resultat.
+- src/imageError.ts: messages d'erreur affiches quand la generation echoue.
 - src/imageGallery.tsx: galerie des generations de la session.
 - src/gift.tsx: animation cadeau pendant le chargement.
 - styles/: styles Sass par section/composant.

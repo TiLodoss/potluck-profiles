@@ -5,6 +5,12 @@ import './styles/typewriting.scss';
 import { Gift } from './gift';
 import OpenAI from 'openai';
 import { ImageGallery } from './imageGallery';
+import { getErrorMessage } from './imageError';
+
+const IMAGE_MODEL = "gpt-image-2.6-sunburst";
+// Une image complexe peut prendre jusqu'à 2 minutes
+const TIMEOUT_MS = 3 * 60 * 1000;
+const API_KEY = import.meta.env.VITE_OPENAPI_KEY ?? "";
 
 export type GeneratorResult = {
   description: string;
@@ -15,23 +21,40 @@ export function ImageGenerator(): ReactElement {
   const [description, setDescription] = useState<string>("");
   const [loadingImage, setLoadingImage] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState<string>("");
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const [results, setResults] = useState<GeneratorResult[]>([]);
 
   const openai = useMemo(() => new OpenAI({
-    apiKey: import.meta.env.VITE_OPENAPI_KEY ?? "no key provided",
+    apiKey: API_KEY,
     dangerouslyAllowBrowser: true,
+    timeout: TIMEOUT_MS,
+    // Pas de relance automatique: chaque génération est facturée
+    maxRetries: 0,
   }), []);
 
   const generateImage = useCallback(async () => {
-    setLoadingImage(true);
-    const finalDescription = description + " comme si c'était un elfe de Noël";
-    const image = await openai.images.generate({ prompt: finalDescription, model: "dall-e-3" });
-    if (image.data[0]?.url) {
-      setImageUrl(image.data[0].url);
+    if (!API_KEY) {
+      setErrorMessage("Il manque la clé OpenAI. Ajoute VITE_OPENAPI_KEY dans le fichier .env.");
+      return;
     }
-    setLoadingImage(false);
 
+    setErrorMessage("");
+    setLoadingImage(true);
+    try {
+      const finalDescription = description + " comme si c'était un elfe de Noël";
+      const image = await openai.images.generate({ prompt: finalDescription, model: IMAGE_MODEL, size: "1024x1024" });
+      const base64 = image.data?.[0]?.b64_json;
+      if (!base64) {
+        throw new Error("Réponse d'OpenAI sans image");
+      }
+      setImageUrl(`data:image/png;base64,${base64}`);
+    } catch (error) {
+      console.error(error);
+      setErrorMessage(getErrorMessage(error));
+    } finally {
+      setLoadingImage(false);
+    }
   }, [description, openai]);
 
   const reset = useCallback(() => {
@@ -54,8 +77,9 @@ export function ImageGenerator(): ReactElement {
       }
       {
         (!loadingImage && !imageUrl) && <div className="prompt-container">
-          <textarea id="description" className="prompt" placeholder="Décris la personne que tu as pigée de manière humoristique!" onChange={(event) => setDescription(event.target.value)}></textarea>
-          <button className="generate" onClick={generateImage}>Générer!</button>
+          {errorMessage && <p className="error-message" role="alert">{errorMessage}</p>}
+          <textarea id="description" className="prompt" value={description} placeholder="Décris la personne que tu as pigée de manière humoristique!" onChange={(event) => setDescription(event.target.value)}></textarea>
+          <button className="generate" onClick={generateImage} disabled={!description.trim()}>Générer!</button>
         </div>
       }
       {
