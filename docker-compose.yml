@@ -2,11 +2,12 @@ services:
   app:
     build: .
     init: true
-    # Limite a localhost: la cle OpenAI est lisible dans le JS envoye au
-    # navigateur, donc l'app ne doit pas etre exposee sur le reseau.
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SIMULATION: ${SIMULATION:-}
+    # Limité à localhost: Tailscale Funnel relaie les téléphones vers ce port
     ports:
       - "127.0.0.1:5173:5173"
     volumes:
-      - .:/app
-      # Garde les node_modules du container, separes de ceux de l'hote
-      - /app/node_modules
+      - ./portraits:/app/portraits
