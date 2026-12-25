@@ -252,6 +252,11 @@
   line-height: 1.35;
   white-space: pre-line;
   overflow-wrap: anywhere;
+  animation: rise 0.6s;
+}
+
+.turn__hint {
+  margin: 0.8em 0;
 }
 
 .turn__description--long {

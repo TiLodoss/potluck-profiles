@@ -11,7 +11,7 @@
 
 ### 2. Le tour d'un donneur
 1. « Le cadeau de Marie », avec un paquet fermé
-2. Le paquet s'ouvre : portrait en grand, thème et description
+2. Le paquet s'ouvre : portrait en grand et thème. La description reste cachée jusqu'à ce que l'animateur touche « Voir la description » ou la flèche du bas
 3. Tout le monde devine à voix haute
 4. Le nom de la personne apparaît, avec un éclat de lumière
 5. Retour au salon pour choisir le prochain donneur
