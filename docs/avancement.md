@@ -8,6 +8,11 @@ Le plus récent en premier. À relire avant de commencer chaque sprint.
 - Avant chaque merge : `yarn test`, `yarn lint`, `yarn build`, puis le parcours dans un navigateur à plusieurs tailles d'écran.
 - Les essais se font avec `SIMULATION=1`, sauf quelques vraies générations.
 
+## Ajout du 25 décembre : description sur demande
+
+- À la révélation, seuls le portrait et le thème s'affichent. « Voir la description » (ou la touche ↓) donne l'indice.
+- La description apparaît toujours avec le nom, à la fin du tour.
+
 ## Sprint 4 : répétition (partie automatique terminée)
 
 Corrigé après une relecture indépendante :
